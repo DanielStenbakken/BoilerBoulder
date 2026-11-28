@@ -2,7 +2,7 @@
     "id": "12345...",
     "climberName": "Daniel",
     "problemName": "SuperFlopper",
-    "grade": "V2",
+    "grade": 2,
     "status": "pendingApproval",
     "uploadDate": "2026-11-19T18:38:00.000Z"
 }
