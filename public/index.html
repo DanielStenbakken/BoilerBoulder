@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Submit a send</title>
+    <title>Submit a Send</title>
 
     <!-- makes the submit button, and all other potential buttons on the page this size -->
     <style>
@@ -14,12 +14,19 @@
 
     <!-- ensure mobile view isnt messed up -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <p>
+        <button class="small" type="button" onclick="window.location.href='feed.html'">Go to video feed</button>
+    </p>
+
     <h1>Submit a send</h1>
     <!--/submit is the destination url the browser sends the form data to. 
     method="POST" tells the browser to send the data inside the body, instead of attaching it to the URL.
     enctype="multipart/form-data" allows raw binary files and standard text files to be sent together by the browser. -->
+
     <form action="/submit" method="POST" enctype="multipart/form-data">
         <p>
             <label for = "problemName">Problem Name</label>
