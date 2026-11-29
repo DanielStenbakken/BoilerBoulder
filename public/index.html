@@ -3,8 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <title>Submit a send</title>
+
+    <!-- makes the submit button, and all other potential buttons on the page this size -->
+    <style>
+        button {
+            font-size: 20px;
+            padding: 10px 20px;
+        }
+    </style>
+
+    <!-- ensure mobile view isnt messed up -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
     <h1>Submit a send</h1>
+    <!--/submit is the destination url the browser sends the form data to. 
+    method="POST" tells the browser to send the data inside the body, instead of attaching it to the URL.
+    enctype="multipart/form-data" allows raw binary files and standard text files to be sent together by the browser. -->
+    <form action="/submit" method="POST" enctype="multipart/form-data">
+        <p>
+            <label for = "problemName">Problem Name</label>
+            <input type = "text" id = "problemName" name ="problemName" required maxlength="30">
+        </p>
+
+        <p>
+            <label for = "climberName">Climber Name</label>
+            <input type = "text" id = "climberName" name ="climberName" required maxlength="30">
+        </p>
+        
+        <p>
+            <label for = "grade">Grade</label>
+            <select id = "grade" name = "grade">
+                <option value = "0">V0</option>
+                <option value = "1">V1</option>
+                <option value = "2">V2</option>
+                <option value = "3">V3</option>
+                <option value = "4">V4</option>
+                <option value = "5">V5</option>
+                <option value = "6">V6</option>
+                <option value = "7">V7</option>
+                <option value = "8">V8</option>
+                <option value = "9">V9</option>
+                <option value = "10">V10</option>
+                <option value = "11">V11</option>
+                <option value = "12">V12</option>
+                <option value = "13">V13</option>
+                <option value = "14">V14</option>
+                <option value = "15">V15</option>
+                <option value = "16">V16</option>
+                <option value = "17">V17</option>
+            </select>
+        </p>
+
+        <p>
+            <label for = "video">Video</label>
+            <input type = "file" id = "video" name = "video" accept="video/*">
+        </p>
+
+        <p>
+            <button type = "submit">Submit</button>
+        </p>
+        
+    </form>
 </body>
 </html>
