@@ -7,3 +7,25 @@ button {
     font-size: 12px;
     padding: 4px 8px;
 }
+
+/* stylizes links to look like buttons*/
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #f09000;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: sans-serif;
+    border: 2px solid #3e2601;
+}
+
+.button:hover {
+    background-color: #a96601; 
+}
+
+.video-divider {
+    border: 2px solid black;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+}

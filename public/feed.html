@@ -1,21 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-    <meta charset="UTF-8">
-    <title>Video Feed</title>
+    <head>
+        <meta charset="UTF-8">
+        <title>Video Feed</title>
 
-    <!-- ensure mobile view isnt messed up -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- ensure mobile view isnt messed up -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    
+    <body>
+        <p>
+            <a href="index.html" class="button">Return to climb submission page</a>
+        </p>
+        
+        <h1>Video Feed</h1>
+        
+        <div id="videos"></div>
+
+        <script>
+            async function loadVideos() {
+                const container = document.getElementById('videos');
+
+                try {
+                    const response = await fetch('/api/videos');
+
+                    if (!response.ok) {
+                        container.textContent = "Error loading videos";
+                        return;
+                    }
+
+                    // convert the server's reply recieved from fetch('/api/videos') from JSON text into the array of videos
+                    const videos = await response.json();
+
+                    if (videos.length === 0) {
+                        container.textContent = "There are no videos yet";
+                        return;
+                    }
+
+                    for (const video of videos) {
+                        const videoDiv = document.createElement('div');
+                        videoDiv.className = "video-divider";
+
+                        const problemName = document.createElement('h2');
+                        problemName.textContent = video.problemName;
+
+                        const climberName = document.createElement('p');
+                        climberName.textContent = "Climber: " + video.climberName;
+
+                        const grade = document.createElement('p');
+                        grade.textContent = "Grade: V" + video.grade;
+
+                        const uploadDate = document.createElement('p');
+                        const dateISO = video.uploadDate;
+                        const readableDate = new Date(dateISO);
+                        uploadDate.textContent = "Upload Date: " + readableDate;
+
+                        videoDiv.appendChild(problemName);
+                        videoDiv.appendChild(climberName);
+                        videoDiv.appendChild(grade);
+                        videoDiv.appendChild(uploadDate);
+
+                        container.appendChild(videoDiv);
+                    }
+                } catch (error) {
+                    // displays this message in plain text in the video feed div
+                    console.error(error.message);
+                    container.textContent = "Error loading videos";
+                }
+
+            }
+
+            loadVideos();
+        </script>
+    </body>
 </html>
-<head>
-<body>
-    <p>
-        <button class="small" type="button" onclick="window.location.href='index.html'">Return to climb submission page</button>
-    </p>
-    
-    <h1>Video Feed</h1>
-    
-    <div id="videos"></div>
-</body>
-</head>

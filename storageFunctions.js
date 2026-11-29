@@ -213,4 +213,4 @@ async function validateSubmission(submission) {
     return issueList;
 }
 
-module.exports = { readSubmissions, addSubmission, updateStatus, getSubmissionsOfStatus, validateSubmission};
+module.exports = { readSubmissions, addSubmission, updateStatus, getSubmissionsOfStatus, validateSubmission };
