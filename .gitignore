@@ -1,4 +1,7 @@
 node_modules/
 public/uploads/*
+data/submissions.json
+videos/*
+!videos/.gitkeep
 !public/uploads/.gitkeep
 .env

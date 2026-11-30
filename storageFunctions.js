@@ -1,5 +1,4 @@
 const fs = require('fs/promises');
-const crypto = require('crypto');
 
 // function to check if character is either a letter or a number
 const isAlphanumeric = (char) => /^[a-zA-Z0-9]$/.test(char);
@@ -57,16 +56,17 @@ async function addSubmission(submission, file) {
             return {ok : false, reason: 'writing-submission-error'};
         }
 
-        const randomId = crypto.randomUUID();
         const uploadDate = new Date().toISOString();
 
         builtSubmission = {
-            "id": randomId,
+            "id": submission.id,
             "climberName": submission.climberName.trim(),
             "problemName": submission.problemName.trim(),
             "grade": submission.grade,
-            "status": "pendingApproval",
-            "uploadDate": uploadDate
+            // submissions are automatically approved for now, until admin panel is implemented later
+            "status": "approved",
+            "uploadDate": uploadDate,
+            "fileName": submission.fileName
         };
 
         submissions.push(builtSubmission);
@@ -149,23 +149,65 @@ async function validateSubmission(submission) {
     const keys = Object.keys(submission);
 
     // the submission should contain these keys, and no extras
-    const allowed = ['climberName', 'problemName', 'grade'];
+    const allowed = ['climberName', 'problemName', 'grade', 'id', 'fileName'];
 
     let issueList = [];
 
-    if (submission.climberName === null || submission.problemName === null || submission.grade === null) {
+    if (submission.climberName === null || submission.problemName === null || submission.grade === null || submission.id === null || submission.fileName === null) {
         console.error("One of the submission keys contains a null value");
         issueList.push("One of the submission keys contains a null value");
         return issueList;
     } 
 
-    // check if there are extra keys or less than 3 keys which would guarantee some keys are missing
-    if (keys.length !== 3) {
-        issueList.push("Submission has less than or more than 3 keys");
+    if (typeof submission.climberName !== 'string') {
+        console.error("climberName must be a string");
+        issueList.push("climberName must be a string");
+        return issueList;
+    }
+
+    if (typeof submission.problemName !== 'string') {
+        console.error("problemName must be a string");
+        issueList.push("problemName must be a string");
+        return issueList;
+    }
+
+    if (typeof submission.id !== 'string') {
+        console.error("id must be a string");
+        issueList.push("id must be a string");
+        return issueList;
+    }
+
+    if (submission.id === undefined) {
+        console.error("Submission id is undefined");
+        issueList.push("Submission id is undefined");
+        return issueList;
+    }
+
+    if (typeof submission.fileName !== 'string') {
+        console.error("fileName must be a string");
+        issueList.push("fileName must be a string");
+        return issueList;
+    }
+
+    if (submission.fileName.trim().length === 0) {
+        console.error("fileName is empty");
+        issueList.push("fileName is empty");
+        return issueList;
+    }
+
+    if (submission.fileName === undefined) {
+        console.error("File name is undefined");
+        issueList.push("File name is undefined");
+        return issueList;
+    }
+
+    // check if there are extra keys or less than 4 keys which would guarantee some keys are missing
+    if (keys.length !== allowed.length) {
+        issueList.push("Submission has less than or more than 4 keys");
     } 
 
-    // check if any keys are missing. Even if there are 3 keys, if one of them is invalid all 3 required keys cannot be present
-    for (let i = 0; i < 3; i++) {
+    // check if any keys are missing. Even if there are 4 keys, if one of them is invalid all 4 required keys cannot be present
+    for (let i = 0; i < allowed.length; i++) {
         if (!(keys.includes(allowed[i]))) {
             issueList.push("Submission has invalid keys");
             break;

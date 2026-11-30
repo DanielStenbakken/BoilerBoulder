@@ -43,6 +43,10 @@
                         const videoDiv = document.createElement('div');
                         videoDiv.className = "video-divider";
 
+                        const actualVideo = document.createElement('video');
+                        actualVideo.src = '/videos/' + video.id;
+                        actualVideo.controls = true;
+
                         const problemName = document.createElement('h2');
                         problemName.textContent = video.problemName;
 
@@ -55,8 +59,9 @@
                         const uploadDate = document.createElement('p');
                         const dateISO = video.uploadDate;
                         const readableDate = new Date(dateISO);
-                        uploadDate.textContent = "Upload Date: " + readableDate;
+                        uploadDate.textContent = "Upload Date: " + readableDate.toLocaleDateString();
 
+                        videoDiv.appendChild(actualVideo);
                         videoDiv.appendChild(problemName);
                         videoDiv.appendChild(climberName);
                         videoDiv.appendChild(grade);
