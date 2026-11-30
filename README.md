@@ -29,13 +29,13 @@ npm install
 ```bash
 npm start
 ```
+Now open your browser and navigate to: http://localhost:3000
 
 Also, there is a shortct to clear submissions.json and the video files in the videos folder:
 
 ```bash
 node delete.js
 ```
-Now open your browser and navigate to: http://localhost:3000
 
 ## Roadmap
 
