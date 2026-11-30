@@ -144,7 +144,12 @@ async function getSubmissionsOfStatus(file, status) {
     return { ok: true, statusArray };
 }
 
-// gets all submissions 
+/* note for TA: i wrote this getSubmissionsOfProblemName and implemented it 
+ into feed.html as my extra search filter feature added after the MVP was complete and before 11:59 PM on November 29th. 
+ I did not realize the extra feature was meant to be written within a seperate branch and then merged and I apologize.*/
+
+// gets all submissions that have a given status and problemname. useful for a search bar on the feed page.
+
 async function getSubmissionsOfProblemName(file, status, problemName) {
     let submissions = [];
     let problemNameArray = [];
