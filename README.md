@@ -8,7 +8,7 @@ Most large climbing gyms are connected to an app called Kaya, which allows membe
 
 ## How It Works
 
-![System diagram](docs/BB-system-diagram.png)
+![System diagram](docs/BB-system-diagram-V2.png)
 
 ## Tech Stack
 
@@ -29,12 +29,13 @@ npm install
 ```bash
 npm start
 ```
-Now open your browser and navigate to:http://localhost:3000
+Now open your browser and navigate to: http://localhost:3000
 
 ## Roadmap
 
 - [ ] User profiles with problem completion history
-- [ ] Filtered Search (search by grade, setter, etc)
+- [ ] Admin moderation panel to approve or reject submissions
+- [x] Filtered Search (search by grade, setter, etc)
 
 ## Author
 

@@ -50,6 +50,7 @@ const { addSubmission } = require('./storageFunctions');
 const { updateStatus } = require('./storageFunctions');
 const { getSubmissionsOfStatus } = require('./storageFunctions');
 const { validateSubmission } = require('./storageFunctions');
+const { getSubmissionsOfProblemName } = require('./storageFunctions');
 const { error } = require('console');
 
 const FILE = path.join(__dirname, 'data', 'submissions.json');
@@ -59,13 +60,14 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/api/videos', async (req, res) => {
     try {
-        const toDisplay = await getSubmissionsOfStatus(FILE, 'approved');
+        const problemName = req.query.problemName;
+        const toDisplay = await getSubmissionsOfProblemName(FILE, 'approved', problemName);
 
         if (!toDisplay.ok) {
             return res.status(500).json({error: 'could not load videos due to unexpected error'});
         }
 
-        res.json(toDisplay.statusArray);
+        res.json(toDisplay.problemNameArray);
     } catch (error) {
         console.error("Error in /api/videos: ", error.message);
         res.status(500).json({ error: 'server error' });

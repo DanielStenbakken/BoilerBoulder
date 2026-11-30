@@ -16,15 +16,27 @@
         </p>
         
         <h1>Video Feed</h1>
+
+        <form id = "searchForm">
+            <input id = "searchInput" type="text" id="searchBox">
+            <button class = "small" type="submit">Search by problem name</button>
+        </form>
         
         <div id="videos"></div>
 
         <script>
-            async function loadVideos() {
+            const searchForm = document.getElementById('searchForm');
+            
+            async function loadVideos(typedProblemName) {
                 const container = document.getElementById('videos');
 
                 try {
-                    const response = await fetch('/api/videos');
+                    let url = '/api/videos';
+
+                    // give the typedProblemName to the server via the url's query string
+                    url = url + "?problemName=" + encodeURIComponent(typedProblemName);
+
+                    const response = await fetch(url);
 
                     if (!response.ok) {
                         container.textContent = "Error loading videos";
@@ -34,8 +46,14 @@
                     // convert the server's reply recieved from fetch('/api/videos') from JSON text into the array of videos
                     const videos = await response.json();
 
-                    if (videos.length === 0) {
+                    // clear videos so duplicates wont stack on top of eachother after a search
+                    container.textContent = '';
+
+                    if (videos.length === 0 && typedProblemName === '') {
                         container.textContent = "There are no videos yet";
+                        return;
+                    } else if (videos.length === 0) {
+                        container.textContent = "There are no videos under this problem name";
                         return;
                     }
 
@@ -77,7 +95,14 @@
 
             }
 
-            loadVideos();
+            loadVideos('');
+
+            searchForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const typedProblemName = document.getElementById('searchInput').value;
+                loadVideos(typedProblemName);
+            })
         </script>
     </body>
 </html>

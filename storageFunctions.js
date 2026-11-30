@@ -144,6 +144,44 @@ async function getSubmissionsOfStatus(file, status) {
     return { ok: true, statusArray };
 }
 
+// gets all submissions 
+async function getSubmissionsOfProblemName(file, status, problemName) {
+    let submissions = [];
+    let problemNameArray = [];
+    try {
+        let editedProblemName = problemName;
+
+        if (problemName === undefined) {
+            editedProblemName = '';
+        }
+
+        if (typeof editedProblemName !== 'string') {
+            console.error("problemName is not a string");
+            return {ok: false, reason: 'problemName-is-not-a-string'};
+        }
+
+        const submissionsObject = await getSubmissionsOfStatus(file, status);
+        submissions = submissionsObject.statusArray;
+
+        if (submissions === undefined || submissions === null) {
+            console.error("Error reading submissions");
+            return { ok: false, reason: 'submissions-read-failed'};
+        }
+
+        for (const submission of submissions) {
+            const currentProblemName = submission.problemName;
+            if (currentProblemName.toLowerCase().startsWith(editedProblemName.toLowerCase())) {
+                problemNameArray.push(submission);
+            }
+        }
+    } catch (error) {
+        console.error("Error getting problems starting with problem name: ", error.message);
+        return {ok: false, reason: 'misc-error'};
+    }
+
+    return {ok: true, problemNameArray};
+}
+
 // check if there are any errors with the submission, if there are, return a list of the issues with the submission
 async function validateSubmission(submission) {
     const keys = Object.keys(submission);
@@ -255,4 +293,4 @@ async function validateSubmission(submission) {
     return issueList;
 }
 
-module.exports = { readSubmissions, addSubmission, updateStatus, getSubmissionsOfStatus, validateSubmission };
+module.exports = { readSubmissions, addSubmission, updateStatus, getSubmissionsOfStatus, validateSubmission, getSubmissionsOfProblemName };
